@@ -40,7 +40,11 @@ function Navbar() {
                 <IconButton
                     onClick={handleOpen}
                 >
-                    <Avatar>
+                    <Avatar
+                        sx={{
+                            bgcolor: "secondary.main",
+                        }}
+                    >
                         A
                         <UserMenu anchorEl={anchorEl} setAnchorEl={setAnchorEl} />
                     </Avatar>
