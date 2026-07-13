@@ -14,13 +14,16 @@ import {
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import { validateLogin } from "../../../utils/validations";
-
+import ROUTES from "../../../constants/routes";
+import { useNavigate } from "react-router-dom";
+import axios from 'axios'
 function LoginForm() {
     const [formData, setFormData] = useState({
         email: "",
         password: "",
         rememberMe: false,
     });
+    const navigate = useNavigate();
 
     const [showPassword, setShowPassword] = useState(false);
     const [errors, setErrors] = useState({});
@@ -53,6 +56,12 @@ function LoginForm() {
         }
 
         setErrors({});
+
+        axios.post('http://localhost:5000/api/auth/login', formData).then(data => {
+            localStorage.setItem('user', JSON.stringify(data?.data?.data))
+            localStorage.setItem('token', data?.data?.token)
+            navigate(ROUTES.DASHBOARD)
+        }).catch(err => console.log(err))
 
         console.log("Valid Data", formData);
     };
