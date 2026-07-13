@@ -21,13 +21,7 @@ function Sidebar() {
             }}
         >
             <Toolbar />
-            <Typography
-                variant="h5"
-                fontWeight={700}
-                color="primary"
-            >
-                EMS Pro
-            </Typography>
+        
             <List>
 
                 {navigation.map((item) => {
